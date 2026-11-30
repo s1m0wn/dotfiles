@@ -62,6 +62,9 @@ eval "$(fzf --zsh)"
 # PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+# go-installed tools
+export PATH="$PATH:$HOME/go/bin"
+
 # Command line colors (paleta Storm Slate, alineada con Ghostty)
 typeset -gA ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[default]='fg=#c9cfda'
