@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
-#  Ghostty — paleta "Storm Slate"
-#  Base: Tokyo Night Storm, alineada con el prompt de Starship
+#  Ghostty — paleta "Carbon & Sage"
+#  Carbón cálido, salvia, ámbar y acero. Sobria, sin neón.
 # ─────────────────────────────────────────────────────────────
 
 # Fuente
@@ -18,54 +18,54 @@ background-opacity = 1
 
 # Paneles divididos
 unfocused-split-opacity = 0.78
-unfocused-split-fill = #1a1d29
-split-divider-color = #394260
+unfocused-split-fill = #15171c
+split-divider-color = #333a48
 
-# Cursor (azul, no verde)
+# Cursor (ámbar apagado)
 cursor-style = block
 cursor-style-blink = true
-cursor-color = #7aa2f7
-cursor-text = #10131f
+cursor-color = #cfa86b
+cursor-text = #14161b
 
 # Shell
 shell-integration = zsh
 command = /usr/bin/zsh
 
 # ── Colores base ──────────────────────────────────────────────
-background = #1a1d29
-foreground = #c8d3f5
+background = #15171c
+foreground = #c9cfda
 
-# Selección: azul profundo con texto claro
-selection-background = #3b4f8f
-selection-foreground = #eaf0ff
+# Selección: pizarra, sin estridencia
+selection-background = #2c3646
+selection-foreground = #e3e8f1
 
-# Búsqueda: ámbar para el match, azul para el seleccionado
-search-background = #e0af68
-search-foreground = #15171f
-search-selected-background = #7aa2f7
-search-selected-foreground = #10131f
+# Búsqueda: ámbar tostado / azul acero
+search-background = #cfa86b
+search-foreground = #14161b
+search-selected-background = #7f9dc9
+search-selected-foreground = #10131a
 
 # Legibilidad
 minimum-contrast = 2.5
-faint-opacity = 0.6
+faint-opacity = 0.62
 bold-color = bright
 
-# ── ANSI normal ───────────────────────────────────────────────
-palette = 0=#4e5677
-palette = 1=#f7768e
-palette = 2=#9ece6a
-palette = 3=#e0af68
-palette = 4=#7aa2f7
-palette = 5=#bb9af7
-palette = 6=#7dcfff
-palette = 7=#a9b1d6
+# ── ANSI normal (desaturado) ──────────────────────────────────
+palette = 0=#3e4350
+palette = 1=#c97a84
+palette = 2=#8fae7e
+palette = 3=#cfa86b
+palette = 4=#7f9dc9
+palette = 5=#a98bc0
+palette = 6=#7fb0ad
+palette = 7=#b6bcc8
 
-# ── ANSI bright (variantes reales, no repetidas) ──────────────
-palette = 8=#6b7499
-palette = 9=#ff7a93
-palette = 10=#b9f27c
-palette = 11=#ffcc7a
-palette = 12=#8ab4ff
-palette = 13=#d6b4ff
-palette = 14=#a4e8ff
-palette = 15=#dfe7ff
+# ── ANSI bright (más luz, misma saturación baja) ──────────────
+palette = 8=#5b6270
+palette = 9=#dd929c
+palette = 10=#a6c495
+palette = 11=#e0bd8a
+palette = 12=#96b0db
+palette = 13=#c2a5d6
+palette = 14=#99c7c3
+palette = 15=#e0e4ec
