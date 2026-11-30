@@ -62,11 +62,26 @@ eval "$(fzf --zsh)"
 # PATH
 export PATH="$HOME/.local/bin:$PATH"
 
-# Command line colors
+# Command line colors (paleta Storm Slate, alineada con Ghostty)
 typeset -gA ZSH_HIGHLIGHT_STYLES
-ZSH_HIGHLIGHT_STYLES[default]='fg=#b7d8b7'
-ZSH_HIGHLIGHT_STYLES[arg0]='fg=#00ff66,bold'
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#58c7ff'
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#58c7ff'
-ZSH_HIGHLIGHT_STYLES[path]='fg=#90ee90,underline'
+ZSH_HIGHLIGHT_STYLES[default]='fg=#c8d3f5'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#f7768e'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#bb9af7,bold'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=#bb9af7,bold'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#7dcfff'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#7dcfff'
+ZSH_HIGHLIGHT_STYLES[function]='fg=#7dcfff'
+ZSH_HIGHLIGHT_STYLES[arg0]='fg=#7aa2f7,bold'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=#e0af68'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=#7dcfff,bold'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#e0af68'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#ffcc7a'
+ZSH_HIGHLIGHT_STYLES[path]='fg=#9ece6a,underline'
+ZSH_HIGHLIGHT_STYLES[pathseparator]='fg=#6b7499'
+ZSH_HIGHLIGHT_STYLES[globbing]='fg=#bb9af7'
+ZSH_HIGHLIGHT_STYLES[history-expansion]='fg=#d6b4ff'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#9ece6a'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#9ece6a'
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=#7dcfff'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=#6b7499,italic'
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
