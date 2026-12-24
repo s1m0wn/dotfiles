@@ -29,7 +29,7 @@ alias pn=pnpm
 alias cz=chezmoi
 alias claude-yolo='claude --dangerously-skip-permissions'
 command -v nvim >/dev/null && alias vim=nvim
-command -v bat >/dev/null && alias bat='bat --theme "Dracula"' && alias less=bat && alias cat=bat
+command -v bat >/dev/null && alias bat='bat --theme "ansi"' && alias less=bat && alias cat=bat
 
 # ---- Android / Java --------------------------------------------------------
 export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -54,6 +54,27 @@ fi
 
 # ---- zsh plugins -----------------------------------------------------------
 [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Monochrome syntax highlighting styles (grayscale)
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[default]='fg=white'
+ZSH_HIGHLIGHT_STYLES[command]='fg=white,bold'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=white'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=white,bold'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bold'
+ZSH_HIGHLIGHT_STYLES[path]='fg=white,underline'
+ZSH_HIGHLIGHT_STYLES[path_prefix]='fg=white,underline'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[globbing]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=white,bold'
+ZSH_HIGHLIGHT_STYLES[argument]='fg=white'
+ZSH_HIGHLIGHT_STYLES[assign]='fg=white'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=white'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=white'
+ZSH_HIGHLIGHT_STYLES[commandsubst]='fg=cyan'
 [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # ---- fzf key bindings (Ctrl-R history, Ctrl-T files, Alt-C cd) -------------
@@ -62,8 +83,8 @@ if command -v fzf >/dev/null 2>&1; then
   [[ -r /opt/homebrew/opt/fzf/shell/completion.zsh ]] && source /opt/homebrew/opt/fzf/shell/completion.zsh
 fi
 
-# ---- eza colors (same palette as cocaineDracula) ---------------------------
-export EZA_COLORS="di=38;2;137;234;255:ln=38;2;255;121;198:ex=38;2;75;255;121:*.git=38;2;255;85;85"
+# ---- eza colors (monochrome) -----------------------------------------------
+export EZA_COLORS="di=1;37:ln=37:ex=1;37:*.git=37"
 
 # ---- fastfetch on startup --------------------------------------------------
 if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
