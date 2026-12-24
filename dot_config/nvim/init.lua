@@ -7,10 +7,10 @@ end
 -- end
 -- vim.print = _G.dd
 
-_G.Craftzdog = require("craftzdog.utils")
-require("craftzdog.config.options")
-require("craftzdog.config.keymaps")
-require("craftzdog.config.autocmds")
-require("craftzdog.config.commands")
-require("craftzdog.config.workarounds")
-require("craftzdog.plugins")
+_G.S1m0wn = require("s1m0wn.utils")
+require("s1m0wn.config.options")
+require("s1m0wn.config.keymaps")
+require("s1m0wn.config.autocmds")
+require("s1m0wn.config.commands")
+require("s1m0wn.config.workarounds")
+require("s1m0wn.plugins")

@@ -1,72 +1,45 @@
+# Acid Mint — macOS toolchain
+# `brew bundle --file=Brewfile`
+
 tap "d-kuro/tap"
-tap "heroku/brew"
 
-brew "tmux"
-brew "herdr"
+# Shell & prompt
+brew "starship"
+brew "fastfetch"
+brew "zsh-completions"
 
-brew "gh"
-brew "lazygit"
-brew "tig"
-brew "git-delta"
-brew "d-kuro/tap/gwq"
-
-brew "neovim"
-brew "tree-sitter-cli"
-brew "ripgrep"
-brew "rsync"
-brew "jq"
+# Terminal tools
 brew "eza"
 brew "bat"
 brew "fd"
 brew "fzf"
-brew "btop"
+brew "ripgrep"
+brew "jq"
 brew "tree"
 brew "wget"
-brew "sqlite"
-brew "ffmpeg"
-brew "awscli"
-brew "heroku"
+brew "btop"
 
-# Package managers
+# Editors & multiplexers
+brew "neovim"
+brew "tmux"
+brew "herdr"
+brew "d-kuro/tap/gwq"
+
+# Git
+brew "git-delta"
+brew "lazygit"
+brew "tig"
+brew "gh"
+
+# Dev
+brew "tree-sitter-cli"
 brew "mise"
-brew "apm"
-brew "starship"
-brew "fastfetch"
+brew "node"
+brew "rsync"
+brew "sqlite"
 
-# React Native
-brew "watchman"
-brew "fastlane"
-
-cask "1password"
-cask "1password-cli"
+# macOS terminal app
 cask "ghostty"
-cask "keyboard-maestro"
-cask "raycast"
-cask "transmit"
-cask "claude-code@latest"
-cask "codex"
-cask "chatgpt"
-cask "cleanshot"
-cask "raindropio"
-
-# Browsers
-cask "google-chrome"
-cask "zen"
-
-# Editors
-cask "sublime-text"
-cask "zed"
-cask "android-studio"
 
 # Fonts
-cask "font-plemol-jp-nf"
-cask "font-hurmit-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
-cask "font-blex-mono-nerd-font"
-cask "font-hack-nerd-font"
-
-# Other tools
-cask "imageoptim"
-cask "numi"
-cask "blender"
-cask "obs"

@@ -1,6 +1,5 @@
 README.md
 tmp
-images/
 
 # Ghostty
 .config/ghostty/auto/
@@ -13,12 +12,10 @@ images/
 .config/tmux/plugins/
 
 # Neovim
-.config/nvim/lua/craftzdog/plugins/local.lua
+.config/nvim/lua/s1m0wn/plugins/local.lua
 .config/nvim/nvim-pack-lock.json
 
 Brewfile
 Brewfile.lock.json
 .DS_Store
 Session.vim
-
-

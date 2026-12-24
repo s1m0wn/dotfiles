@@ -47,24 +47,24 @@ keymap.set("n", "sl", "<C-w>l")
 
 -- Toggle inlay hints
 keymap.set("n", "<leader>i", function()
-	-- require("craftzdog.lsp").toggleInlayHints()
+	-- require("s1m0wn.lsp").toggleInlayHints()
 end)
 
 -- Yank current file path
 keymap.set("n", "<leader>yf", function()
-	require("craftzdog.utils.editor").yank_relative_path_with_line()
+	require("s1m0wn.utils.editor").yank_relative_path_with_line()
 end, { desc = "Yank relative path with line number" })
 
 keymap.set("n", "<leader>yp", function()
-	require("craftzdog.utils.editor").yank_absolute_path_with_line()
+	require("s1m0wn.utils.editor").yank_absolute_path_with_line()
 end, { desc = "Yank absolute path with line number" })
 
-keymap.set("v", "<leader>cc", ":<C-u>lua require('craftzdog.utils.editor').copy_as_codeblock()<CR>")
+keymap.set("v", "<leader>cc", ":<C-u>lua require('s1m0wn.utils.editor').copy_as_codeblock()<CR>")
 
 keymap.set("n", "<leader>j", function()
-	require("craftzdog.utils.editor").open_package_json()
+	require("s1m0wn.utils.editor").open_package_json()
 end, { desc = "Open package.json in floating window" })
 
 keymap.set("n", "<leader>bd", function()
-	require("craftzdog.utils.editor").delete_hidden_buffers()
+	require("s1m0wn.utils.editor").delete_hidden_buffers()
 end, { desc = "Delete hidden buffers" })
