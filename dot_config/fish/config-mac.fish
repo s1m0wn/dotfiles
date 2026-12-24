@@ -30,6 +30,11 @@ end
 # inkdrop
 set -gx INKDROP_HOME ~/.inkdrop
 
+# Fastfetch on startup
+if status is-interactive; and type -q fastfetch
+    fastfetch
+end
+
 # Fzf
 set -g FZF_PREVIEW_FILE_CMD "bat --style=numbers --color=always --line-range :500"
 set -g FZF_LEGACY_KEYBINDINGS 0

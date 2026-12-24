@@ -52,3 +52,8 @@ set LOCAL_CONFIG $ROOT_PATH/config-local.fish
 if test -f $LOCAL_CONFIG
     source $LOCAL_CONFIG
 end
+
+# Starship prompt (replaces tide)
+if type -q starship
+    starship init fish | source
+end
