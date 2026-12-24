@@ -1,0 +1,58 @@
+# ---- Shell basics ---------------------------------------------------------
+export LANG=en_US.UTF-8
+export XDG_CONFIG_HOME="$HOME/.config"
+
+# ---- Homebrew --------------------------------------------------------------
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# ---- PATH ------------------------------------------------------------------
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+export GOPATH="$HOME/go"
+export PATH="$GOPATH/bin:$HOME/.cargo/bin:$PATH"
+export PATH="./node_modules/.bin:$PATH"
+
+# Pi
+[[ -d "$HOME/.pi/agent/bin" ]] && export PATH="$HOME/.pi/agent/bin:$PATH"
+
+# ---- Editor ----------------------------------------------------------------
+command -v nvim >/dev/null && export EDITOR=nvim
+
+# ---- Aliases ---------------------------------------------------------------
+alias ls='ls -p -G'
+alias la='ls -A'
+alias ll='eza -l -g --icons=auto'
+alias lla='ll -a'
+alias g=git
+alias pn=pnpm
+alias cz=chezmoi
+alias claude-yolo='claude --dangerously-skip-permissions'
+command -v nvim >/dev/null && alias vim=nvim
+command -v bat >/dev/null && alias bat='bat --theme "Solarized (dark)"' && alias less=bat
+
+# ---- Android / Java --------------------------------------------------------
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools"
+export REACT_EDITOR=subl
+export INKDROP_HOME="$HOME/.inkdrop"
+if [[ -f "/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java" ]]; then
+  export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+elif /usr/libexec/java_home -v 17 >/dev/null 2>&1; then
+  export JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null)"
+fi
+
+# ---- fzf -------------------------------------------------------------------
+export FZF_PREVIEW_FILE_CMD='bat --style=numbers --color=always --line-range :500'
+export FZF_LEGACY_KEYBINDINGS=0
+export FZF_ENABLE_OPEN_PREVIEW=1
+
+# ---- Starship prompt -------------------------------------------------------
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
+
+# ---- fastfetch on startup --------------------------------------------------
+if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
+fi

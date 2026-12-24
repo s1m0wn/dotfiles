@@ -1,1 +1,0 @@
-gwq completion fish | source
