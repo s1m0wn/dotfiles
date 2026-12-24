@@ -1,7 +1,6 @@
 tap "d-kuro/tap"
 tap "heroku/brew"
 
-brew "fish"
 brew "tmux"
 brew "herdr"
 
