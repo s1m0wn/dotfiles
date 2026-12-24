@@ -1,5 +1,5 @@
-# Tsukuyomi — black, white, green-cyan accent (#00ff9d), red for errors
-# Palette adapted from Erni0k/dotFiles (.config/kitty/kitty.conf), slightly more vibrant
+# Green-Cyan — black, white, green-cyan accent (#00ff9d), red for errors
+# Palette adapted from Tsukuyomi (Erni0k/dotFiles, .config/kitty/kitty.conf), slightly more vibrant
 palette = 0=#1a1a1a
 palette = 1=#ff4f5a
 palette = 2=#00ff9d

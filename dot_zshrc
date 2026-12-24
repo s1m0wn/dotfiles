@@ -35,7 +35,7 @@ export FZF_PREVIEW_FILE_CMD='bat --style=numbers --color=always --line-range :50
 export FZF_LEGACY_KEYBINDINGS=0
 export FZF_ENABLE_OPEN_PREVIEW=1
 
-# ---- eza colors (Tsukuyomi, green-cyan accent) -----------------------------
+# ---- eza colors (Green-Cyan accent) ----------------------------------------
 export EZA_COLORS="di=38;2;147;169;204:ln=38;2;199;158;192:ex=38;2;0;255;157:*.git=38;2;92;92;92:*.md=38;2;230;230;230:*.sh=38;2;217;196;138:*.py=38;2;217;196;138:*.js=38;2;240;220;168:*.ts=38;2;179;201;232:*.json=38;2;199;158;192:*.yml=38;2;199;158;192:*.yaml=38;2;199;158;192:*.toml=38;2;199;158;192:*.lock=38;2;92;92;92"
 
 # ---- Oh My Zsh -------------------------------------------------------------
@@ -87,7 +87,7 @@ command -v less >/dev/null && export PAGER=less
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
-# ---- syntax highlighting colors (Tsukuyomi: tool = green-cyan, error = red) -
+# ---- syntax highlighting colors (tool = green-cyan, error = red) -------------
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#ff4f5a,bold'
 ZSH_HIGHLIGHT_STYLES[command]='fg=#00ff9d,bold'
 ZSH_HIGHLIGHT_STYLES[arg0]='fg=#00ff9d,bold'
