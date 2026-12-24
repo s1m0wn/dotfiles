@@ -1,0 +1,32 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Oh My Zsh + custom plugins hash: {{ include "dot_zshrc" | sha256sum }}
+
+set -e
+
+ZSH_DIR="$HOME/.oh-my-zsh"
+CUSTOM="$ZSH_DIR/custom/plugins"
+
+if [ ! -d "$ZSH_DIR" ]; then
+	echo "Installing Oh My Zsh..."
+	RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" --unattended
+fi
+
+mkdir -p "$CUSTOM"
+
+clone_if_missing() {
+	name=$(basename "$1" .git)
+	[ -d "$CUSTOM/$name" ] && return 0
+	echo "cloning zsh plugin $name"
+	git clone --depth 1 -q "https://github.com/$1.git" "$CUSTOM/$name" || echo "warning: failed to clone $1" >&2
+}
+
+clone_if_missing zsh-users/zsh-autosuggestions
+clone_if_missing zsh-users/zsh-syntax-highlighting
+clone_if_missing zsh-users/zsh-completions
+clone_if_missing zsh-users/zsh-history-substring-search
+clone_if_missing Aloxaf/fzf-tab
+clone_if_missing hlissner/zsh-autopair
+clone_if_missing MichaelAquilina/zsh-you-should-use
+clone_if_missing fdellwing/zsh-bat
+{{- end -}}

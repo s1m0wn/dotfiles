@@ -19,18 +19,6 @@ export PATH="./node_modules/.bin:$PATH"
 # ---- Editor ----------------------------------------------------------------
 command -v nvim >/dev/null && export EDITOR=nvim
 
-# ---- Aliases ---------------------------------------------------------------
-alias ls='ls -p -G'
-alias la='ls -A'
-alias ll='eza -l -g --icons=auto'
-alias lla='ll -a'
-alias g=git
-alias pn=pnpm
-alias cz=chezmoi
-alias claude-yolo='claude --dangerously-skip-permissions'
-command -v nvim >/dev/null && alias vim=nvim
-command -v bat >/dev/null && alias bat='bat --theme "ansi"' && alias less=bat && alias cat=bat
-
 # ---- Android / Java --------------------------------------------------------
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools"
@@ -47,23 +35,62 @@ export FZF_PREVIEW_FILE_CMD='bat --style=numbers --color=always --line-range :50
 export FZF_LEGACY_KEYBINDINGS=0
 export FZF_ENABLE_OPEN_PREVIEW=1
 
+# ---- eza colors (Tsukuyomi, green-cyan accent) -----------------------------
+export EZA_COLORS="di=38;2;143;157;179:ln=38;2;179;155;171:ex=38;2;0;255;157:*.git=38;2;160;160;160:*.md=38;2;230;230;230:*.sh=38;2;201;180;138:*.py=38;2;201;180;138:*.js=38;2;230;210;168:*.ts=38;2;179;193;216:*.json=38;2;179;155;171:*.yml=38;2;179;155;171:*.yaml=38;2;179;155;171"
+
+# ---- Oh My Zsh -------------------------------------------------------------
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""                     # Starship manages the prompt
+DISABLE_AUTO_UPDATE="true"       # update manually with `omz update`
+DISABLE_UPDATE_PROMPT="true"
+COMPLETION_WAITING_DOTS="true"
+HIST_STAMPS="yyyy-mm-dd"
+zstyle ':omz:update' mode disabled
+
+plugins=(
+  # built-in, useful for pentesting / daily work
+  sudo extract colored-man-pages dirhistory
+  copybuffer copyfile copypath
+  web-search command-not-found
+  git gitignore history
+  macos brew
+  node npm python docker
+  # third-party (cloned in $ZSH/custom/plugins)
+  zsh-completions
+  zsh-autosuggestions
+  fzf-tab
+  zsh-history-substring-search
+  zsh-autopair
+  zsh-you-should-use
+  zsh-bat
+  # must be last: syntax highlighting
+  zsh-syntax-highlighting
+)
+
+source "$ZSH/oh-my-zsh.sh"
+
+# ---- Aliases ---------------------------------------------------------------
+alias ls='ls -p -G'
+alias la='ls -A'
+alias ll='eza -l -g --icons=auto'
+alias lla='ll -a'
+alias g=git
+alias pn=pnpm
+alias cz=chezmoi
+alias claude-yolo='claude --dangerously-skip-permissions'
+command -v nvim >/dev/null && alias vim=nvim
+export BAT_THEME="ansi"
+command -v less >/dev/null && export PAGER=less
+
+
+# ---- History substring search key bindings --------------------------------
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+
 # ---- Starship prompt -------------------------------------------------------
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
-
-# ---- zsh plugins -----------------------------------------------------------
-[[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-[[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# ---- fzf key bindings (Ctrl-R history, Ctrl-T files, Alt-C cd) -------------
-if command -v fzf >/dev/null 2>&1; then
-  eval "$(fzf --zsh 2>/dev/null || /opt/homebrew/opt/fzf/shell/key-bindings.zsh 2>/dev/null)"
-  [[ -r /opt/homebrew/opt/fzf/shell/completion.zsh ]] && source /opt/homebrew/opt/fzf/shell/completion.zsh
-fi
-
-# ---- eza colors (monochrome) -----------------------------------------------
-export EZA_COLORS="di=38;2;143;157;179:ln=38;2;179;155;171:ex=38;2;0;255;157:*.git=38;2;160;160;160"
 
 # ---- fastfetch on startup --------------------------------------------------
 if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
