@@ -150,7 +150,7 @@ map({
 	{
 		";g",
 		function()
-			require("craftzdog.utils.lazygit").open()
+			require("s1m0wn.utils.lazygit").open()
 		end,
 		desc = "Lazygit",
 	},

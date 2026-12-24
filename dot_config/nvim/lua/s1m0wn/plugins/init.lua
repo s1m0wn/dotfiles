@@ -4,7 +4,7 @@ end
 
 vim.pack.add({
 	-- UI
-	{ src = gh("craftzdog/solarized-osaka.nvim") },
+	{ src = gh("s1m0wn/solarized-osaka.nvim") },
 	{ src = gh("nvim-mini/mini.icons") },
 	{ src = gh("folke/snacks.nvim") },
 	{ src = gh("folke/trouble.nvim") },
@@ -17,7 +17,7 @@ vim.pack.add({
 	{ src = gh("nvim-treesitter/nvim-treesitter") },
 	{ src = gh("mks-h/treesitter-autoinstall.nvim") },
 	{ src = gh("nvim-mini/mini.pairs") },
-	{ src = gh("craftzdog/mini.diff"), version = "feat/grouping" },
+	{ src = gh("s1m0wn/mini.diff"), version = "feat/grouping" },
 	{ src = gh("saghen/blink.cmp"), version = vim.version.range("^1") },
 	{ src = gh("folke/todo-comments.nvim") },
 	{ src = gh("lewis6991/gitsigns.nvim") },
@@ -32,13 +32,13 @@ vim.pack.add({
 	{ src = gh("zbirenbaum/copilot.lua") },
 })
 
-if #vim.api.nvim_get_runtime_file("lua/craftzdog/plugins/local.lua", false) > 0 then
-	require("craftzdog.plugins.local")
+if #vim.api.nvim_get_runtime_file("lua/s1m0wn/plugins/local.lua", false) > 0 then
+	require("s1m0wn.plugins.local")
 end
 
-require("craftzdog.plugins.ui")
-require("craftzdog.plugins.treesitter")
-require("craftzdog.plugins.editor")
-require("craftzdog.plugins.lsp")
-require("craftzdog.plugins.util")
-require("craftzdog.plugins.keymaps")
+require("s1m0wn.plugins.ui")
+require("s1m0wn.plugins.treesitter")
+require("s1m0wn.plugins.editor")
+require("s1m0wn.plugins.lsp")
+require("s1m0wn.plugins.util")
+require("s1m0wn.plugins.keymaps")

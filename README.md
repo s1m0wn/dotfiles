@@ -41,10 +41,11 @@ gray        #5c5c5c      brights     #66ffc0 / #f0dca8 / #b3c9e8 / #e0b8d8 / #9f
 - **`dot_config/starship.toml`** — prompt (Acid Mint)
 - **`dot_config/fastfetch`** — fastfetch config + `acid-mint.txt` logo
 - **`dot_config/tmux`** — tmux bindings / statusline / theme
-- **`dot_config/lazygit`, `hdr`, `gwq`, `mise`, `git`** — tool configs
+- **`dot_config/lazygit`, `herdr`, `gwq`, `mise`, `rex`, `git`** — tool configs
+- **`dot_config/nvim`** — Neovim config under `lua/s1m0wn/`
 - **`dot_gitconfig.tmpl`** — git config (delta, aliases, **gh credential helper**)
 - **`Brewfile`** — Homebrew formulae, casks and Nerd Fonts
-- **`run_onchange_*`** — chezmoi hooks: Homebrew bundle, Oh My Zsh + plugins, npm packages
+- **`run_onchange_*`** — chezmoi hooks: Homebrew bundle, Oh My Zsh + plugins
 
 ### Oh My Zsh plugins
 
@@ -66,7 +67,6 @@ gray        #5c5c5c      brights     #66ffc0 / #f0dca8 / #b3c9e8 / #e0b8d8 / #9f
 | `pn` | `pnpm` |
 | `cz` | `chezmoi` |
 | `vim` | `nvim` |
-| `claude-yolo` | `claude --dangerously-skip-permissions` |
 | `cat` | `bat` (via `zsh-bat`, `BAT_THEME=ansi`) |
 
 ---
@@ -94,15 +94,12 @@ The `run_onchange_*` hooks then run automatically:
 
 1. `brew bundle --file=Brewfile` (formulae + casks + fonts)
 2. Install **Oh My Zsh** + clone the custom plugins
-3. `npm install -g commitizen cz-git`
 
 ### Post-install
 
 ```sh
 # GitHub CLI auth (for git push / gh)
 gh auth login
-
-# Karabiner-Elements is intentionally not installed (keyboard remapping).
 ```
 
 ---

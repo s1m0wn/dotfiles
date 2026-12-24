@@ -1,6 +1,6 @@
-local icons = Craftzdog.icons
-local lualine_utils = require("craftzdog.utils.lualine")
-local lazygit_utils = require("craftzdog.utils.lazygit")
+local icons = S1m0wn.icons
+local lualine_utils = require("s1m0wn.utils.lualine")
+local lazygit_utils = require("s1m0wn.utils.lazygit")
 
 require("solarized-osaka").setup({
 	style = "vivid",
@@ -12,9 +12,9 @@ require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()
 
 -- Custom tabline setup
-require("craftzdog.utils.tabline").setup()
+require("s1m0wn.utils.tabline").setup()
 vim.o.showtabline = 1
-vim.o.tabline = "%!v:lua.require('craftzdog.utils.tabline').render()"
+vim.o.tabline = "%!v:lua.require('s1m0wn.utils.tabline').render()"
 
 require("snacks").setup({
 	indent = { enabled = true },

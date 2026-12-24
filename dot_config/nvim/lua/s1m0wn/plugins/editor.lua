@@ -59,7 +59,7 @@ require("blink.cmp").setup({
 	},
 
 	appearance = {
-		kind_icons = Craftzdog.icons.kinds,
+		kind_icons = S1m0wn.icons.kinds,
 	},
 })
 
