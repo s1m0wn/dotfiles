@@ -39,12 +39,12 @@ current_line = "#1a1a1a"
 foreground = "#e6e6e6"
 comment = "#5c5c5c"
 cyan = "#e6e6e6"
-green = "#9fb8a0"
-orange = "#c9b48a"
-pink = "#b39bab"
-purple = "#8f9db3"
+green = "#00ff9d"
+orange = "#d9c48a"
+pink = "#c79ec0"
+purple = "#93a9cc"
 red = "#00ff9d"
-yellow = "#c9b48a"
+yellow = "#d9c48a"
 
 
 [os]
@@ -177,8 +177,8 @@ disabled = true
 
 [character]
 disabled = true
-success_symbol = '[\$](bold fg:green)'
-error_symbol = '[](bold fg:red)'
+success_symbol = '[\$](bold fg:#00ff9d)'
+error_symbol = '[](bold fg:#ff4f5a)'
 vimcmd_symbol = '[>](bold fg:green)'
 vimcmd_replace_one_symbol = '[](bold fg:purple)'
 vimcmd_replace_symbol = '[](bold fg:purple)'
