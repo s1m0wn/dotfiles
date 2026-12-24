@@ -109,7 +109,6 @@ require("conform").setup({
 		["markdown.mdx"] = oxfmtFormatter,
 		lua = { "stylua" },
 		sh = { "shfmt" },
-		fish = { "fish_indent" },
 	},
 	formatters = {
 		oxfmt = {

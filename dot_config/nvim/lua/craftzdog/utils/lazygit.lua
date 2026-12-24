@@ -31,7 +31,7 @@ local nvim_server = 'nvim --server "$NVIM"'
 local focus_launch_pane = nvim_server
 	.. [[ --remote-send '<Cmd>lua require("craftzdog.utils.lazygit").focus_origin()<CR>']]
 
---- Builds a lazygit `os.edit` / `os.editAtLine` command (fish syntax) that opens
+--- Builds a lazygit `os.edit` / `os.editAtLine` command (shell syntax) that opens
 --- the selected file in the pane lazygit was launched from rather than a new
 --- tab. lazygit fills in `{{filename}}` (shell-quoted) and `{{line}}`.
 --- @param opts? { at_line?: boolean } also jump to `{{line}}` after opening
