@@ -31,6 +31,8 @@ brew "heroku"
 # Package managers
 brew "mise"
 brew "apm"
+brew "starship"
+brew "fastfetch"
 
 # React Native
 brew "watchman"
@@ -59,6 +61,7 @@ cask "android-studio"
 
 # Fonts
 cask "font-plemol-jp-nf"
+cask "font-hurmit-nerd-font"
 cask "font-blex-mono-nerd-font"
 cask "font-hack-nerd-font"
 
