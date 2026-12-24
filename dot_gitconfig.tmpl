@@ -50,3 +50,11 @@
 	path = ~/.config/git/ghq.gitconfig
 	path = ~/.config/git/delta.gitconfig
 	path = ~/.gitconfig.private
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
