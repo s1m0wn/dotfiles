@@ -31,6 +31,8 @@ brew "heroku"
 brew "mise"
 brew "apm"
 brew "starship"
+brew "zsh-syntax-highlighting"
+brew "zsh-autosuggestions"
 brew "fastfetch"
 
 # React Native
