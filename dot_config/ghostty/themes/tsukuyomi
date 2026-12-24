@@ -1,7 +1,7 @@
-# Tsukuyomi — black, white and a single cyan (#00e5ff)
-# Palette adapted from Erni0k/dotFiles (.config/kitty/kitty.conf), red accent swapped for cyan
+# Tsukuyomi — black, white and a single green-cyan (#00ff9d)
+# Palette adapted from Erni0k/dotFiles (.config/kitty/kitty.conf), red accent swapped for green-cyan
 palette = 0=#1a1a1a
-palette = 1=#00e5ff
+palette = 1=#00ff9d
 palette = 2=#9fb8a0
 palette = 3=#c9b48a
 palette = 4=#8f9db3
@@ -10,7 +10,7 @@ palette = 6=#93b3b3
 palette = 7=#cfcfcf
 
 palette = 8=#5c5c5c
-palette = 9=#66f2ff
+palette = 9=#66ffc0
 palette = 10=#bcd6bd
 palette = 11=#e6d2a8
 palette = 12=#b3c1d8
@@ -20,7 +20,7 @@ palette = 15=#ffffff
 
 background = #000000
 foreground = #e6e6e6
-cursor-color = #00e5ff
+cursor-color = #00ff9d
 cursor-text = #000000
 selection-background = #e6e6e6
 selection-foreground = #000000
