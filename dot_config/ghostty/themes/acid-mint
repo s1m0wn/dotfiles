@@ -1,4 +1,4 @@
-# Green-Cyan — black, white, green-cyan accent (#00ff9d), red for errors
+# Acid Mint — black, white, green-cyan accent (#00ff9d), red for errors
 # Palette adapted from Tsukuyomi (Erni0k/dotFiles, .config/kitty/kitty.conf), slightly more vibrant
 palette = 0=#1a1a1a
 palette = 1=#ff4f5a
