@@ -63,7 +63,7 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 
 # ---- eza colors (monochrome) -----------------------------------------------
-export EZA_COLORS="di=38;2;143;157;179:ln=38;2;179;155;171:ex=38;2;215;25;33:*.git=38;2;160;160;160"
+export EZA_COLORS="di=38;2;143;157;179:ln=38;2;179;155;171:ex=38;2;0;229;255:*.git=38;2;160;160;160"
 
 # ---- fastfetch on startup --------------------------------------------------
 if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
