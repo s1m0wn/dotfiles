@@ -12,7 +12,6 @@ local ensure_installed = {
 	"cpp",
 	"css",
 	"diff",
-	"fish",
 	"gitignore",
 	"go",
 	"graphql",
