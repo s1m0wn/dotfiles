@@ -39,6 +39,7 @@ vim.opt.undodir = vim.fn.expand("~/.cache/nvim/undodir") -- Undo directory
 vim.opt.updatetime = 300 -- Faster completion
 vim.opt.timeoutlen = 500 -- Key timeout duration
 vim.opt.ttimeoutlen = 0 -- Key code timeout
+vim.opt.messagesopt = "hit-enter,history:500,progress:c,timeout:5000,maxheight:50" -- ui2 message timeout/height
 vim.opt.exrc = true -- Load a trusted .nvim.lua from the current directory
 
 -- Behavior settings
@@ -108,9 +109,8 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = { height = 0.5 },
 		dialog = { height = 0.5 },
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })
