@@ -29,7 +29,7 @@ alias pn=pnpm
 alias cz=chezmoi
 alias claude-yolo='claude --dangerously-skip-permissions'
 command -v nvim >/dev/null && alias vim=nvim
-command -v bat >/dev/null && alias bat='bat --theme "Solarized (dark)"' && alias less=bat
+command -v bat >/dev/null && alias bat='bat --theme "Dracula"' && alias less=bat && alias cat=bat
 
 # ---- Android / Java --------------------------------------------------------
 export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -51,6 +51,19 @@ export FZF_ENABLE_OPEN_PREVIEW=1
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
+
+# ---- zsh plugins -----------------------------------------------------------
+[[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+[[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# ---- fzf key bindings (Ctrl-R history, Ctrl-T files, Alt-C cd) -------------
+if command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --zsh 2>/dev/null || /opt/homebrew/opt/fzf/shell/key-bindings.zsh 2>/dev/null)"
+  [[ -r /opt/homebrew/opt/fzf/shell/completion.zsh ]] && source /opt/homebrew/opt/fzf/shell/completion.zsh
+fi
+
+# ---- eza colors (same palette as cocaineDracula) ---------------------------
+export EZA_COLORS="di=38;2;137;234;255:ln=38;2;255;121;198:ex=38;2;75;255;121:*.git=38;2;255;85;85"
 
 # ---- fastfetch on startup --------------------------------------------------
 if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
