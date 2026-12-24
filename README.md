@@ -1,89 +1,137 @@
-![nvim screenshot](./images/screenshot-neovim.png)
+# ~/dotfiles
 
-# Takuya's dotfiles
+> macOS terminal setup — **Acid Mint** edition 🍃
+> Managed with [chezmoi](https://www.chezmoi.io/).
 
-**Warning**: Don’t blindly use my settings unless you know what that entails. Use at your own risk!
+Black, white and a single neon green-cyan accent (`#00ff9d`). Neovim, tmux,
+Ghostty, Starship, Oh My Zsh and a few security-minded tools — all declarative,
+all reproducible.
 
-### Looking for an AI-native tech notes app?
+---
 
-Check out my app called [Inkdrop](https://www.inkdrop.app/)
+## Preview
 
-[![Inkdrop](./images/screenshot-inkdrop.jpg)](https://www.inkdrop.app/)
+| What | Config |
+|---|---|
+| Terminal | [Ghostty](https://ghostty.org/) — theme `acid-mint`, **JetBrains Mono Nerd Font** |
+| Prompt | [Starship](https://starship.rs/) — block layout, Acid Mint palette |
+| Shell | **Zsh** + [Oh My Zsh](https://ohmyz.sh/) |
+| Banner | [fastfetch](https://github.com/fastfetch-cli/fastfetch) — `acid-mint.txt` logo |
+| Editor | [Neovim](https://neovim.io/) ≥ 0.12 (`vim.pack`) |
+| Multiplexer | tmux, [herdr](https://herdr.dev/), [gwq](https://github.com/d-kuro/gwq) |
+| Git | lazygit, tig, delta |
+
+### Palette — Acid Mint
+
+```
+background  #000000      foreground  #e6e6e6
+accent      #00ff9d      error       #ff4f5a
+yellow      #d9c48a      blue        #93a9cc
+magenta     #c79ec0      cyan        #6fd8d8
+gray        #5c5c5c      brights     #66ffc0 / #f0dca8 / #b3c9e8 / #e0b8d8 / #9ff0f0
+```
+
+---
 
 ## Contents
 
-Managed with [chezmoi](https://www.chezmoi.io/).
+- **`dot_zshrc`** — Oh My Zsh + Starship + fzf + syntax highlighting (Acid Mint)
+- **`dot_config/nvim`** — Neovim config (plugins via `vim.pack`, LSP, treesitter)
+- **`dot_config/ghostty`** — Ghostty config + themes (`acid-mint`, `blackwhite`, …)
+- **`dot_config/starship.toml`** — prompt (Acid Mint)
+- **`dot_config/fastfetch`** — fastfetch config + `acid-mint.txt` logo
+- **`dot_config/tmux`** — tmux bindings / statusline / theme
+- **`dot_config/lazygit`, `hdr`, `gwq`, `mise`, `git`** — tool configs
+- **`dot_gitconfig.tmpl`** — git config (delta, aliases, **gh credential helper**)
+- **`Brewfile`** — Homebrew formulae, casks and Nerd Fonts
+- **`run_onchange_*`** — chezmoi hooks: Homebrew bundle, Oh My Zsh + plugins, npm packages
 
-- Neovim config
-- [herdr](https://herdr.dev/) config (terminal workspace manager for AI agents)
-- tmux config
-- Ghostty config
-- git and lazygit config
-- fish config
-- PowerShell config
-- Homebrew, apt, Scoop and winget package lists
+### Oh My Zsh plugins
 
-## Neovim setup
+**Built-in** — `sudo` (double-Esc), `extract`, `colored-man-pages`, `dirhistory`,
+`copybuffer`, `copyfile`, `copypath`, `web-search`, `command-not-found`,
+`git`, `gitignore`, `history`, `macos`, `brew`, `node`, `npm`, `python`, `docker`
 
-### Requirements
+**Third-party** — `zsh-completions`, `zsh-autosuggestions`, `fzf-tab`,
+`zsh-history-substring-search`, `zsh-autopair`, `zsh-you-should-use`,
+`zsh-bat`, `zsh-syntax-highlighting`
 
-- Neovim >= **0.12** (plugins are managed with the built-in `vim.pack`)
-- Git
-- [lazygit](https://github.com/jesseduffield/lazygit) **_(optional)_**
-- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) and a **C** compiler for `nvim-treesitter`
-- for the [snacks.nvim](https://github.com/folke/snacks.nvim) picker:
-  - **live grep**: [ripgrep](https://github.com/BurntSushi/ripgrep)
-  - **find files**: [fd](https://github.com/sharkdp/fd)
-- a terminal that supports true color and _undercurl_, such as [Ghostty](https://ghostty.org/)
-- [Solarized Osaka](https://github.com/craftzdog/solarized-osaka.nvim)
+### Aliases
 
-## Terminal setup
+| Alias | Command |
+|---|---|
+| `ls` / `la` | `ls -p -G` / `ls -A` |
+| `ll` / `lla` | `eza -l -g --icons=auto` / `ll -a` |
+| `g` | `git` |
+| `pn` | `pnpm` |
+| `cz` | `chezmoi` |
+| `vim` | `nvim` |
+| `claude-yolo` | `claude --dangerously-skip-permissions` |
+| `cat` | `bat` (via `zsh-bat`, `BAT_THEME=ansi`) |
 
-- [Ghostty](https://ghostty.org/) - Terminal emulator
-- [herdr](https://herdr.dev/) - Workspace manager for running AI coding agents side by side, with tmux-style keybindings (prefix `ctrl+t`)
-- [tmux](https://github.com/tmux/tmux) - Terminal multiplexer
+---
 
-### Fonts
+## Install (fresh Mac)
 
-Installed as Homebrew casks from the `Brewfile`:
+```sh
+# 1. Xcode Command Line Tools
+xcode-select --install
 
-- [PlemolJP](https://github.com/yuru7/PlemolJP) (`PlemolJP Console NF`) - A mix of IBM Plex Mono and IBM Plex Sans JP
-- [BlexMono Nerd Font](https://github.com/ryanoasis/nerd-fonts)
+# 2. Homebrew
+NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-## Shell setup (macOS & Linux)
+# 3. chezmoi
+brew install chezmoi            # or: curl -sL <chezmoi release> | tar -xz
 
-- [Fish shell](https://fishshell.com/)
-- [Fisher](https://github.com/jorgebucaran/fisher) - Plugin manager
-- [Tide](https://github.com/IlanCosman/tide) - Shell theme
-- [z for fish](https://github.com/jethrokuan/z) - Directory jumping
-- [Eza](https://github.com/eza-community/eza) - `ls` replacement
-- [ghq](https://github.com/x-motemen/ghq) - Local Git repository organizer
-- [fzf](https://github.com/PatrickF1/fzf.fish) - Interactive filtering
+# 4. Pull this repo and apply
+chezmoi init --apply https://github.com/s1m0wn/dotfiles.git
+```
 
-## PowerShell setup (Windows)
+`chezmoi init` will prompt for your git **name / email / GitHub user**
+(stored in `~/.config/chezmoi/chezmoi.toml`).
 
-- [Scoop](https://scoop.sh/) - A command-line installer
-- [Git for Windows](https://gitforwindows.org/)
-- [Oh My Posh](https://ohmyposh.dev/) - Prompt theme engine
-- [Terminal Icons](https://github.com/devblackops/Terminal-Icons) - Folder and file icons
-- [PSReadLine](https://docs.microsoft.com/en-us/powershell/module/psreadline/) - Cmdlets for customizing the editing environment, used for autocompletion
-- [z](https://www.powershellgallery.com/packages/z) - Directory jumper
-- [PSFzf](https://github.com/kelleyma49/PSFzf) - Fuzzy finder
+The `run_onchange_*` hooks then run automatically:
 
-## How to use
+1. `brew bundle --file=Brewfile` (formulae + casks + fonts)
+2. Install **Oh My Zsh** + clone the custom plugins
+3. `npm install -g commitizen cz-git`
 
-Watch my video tutorials:
+### Post-install
 
-1. [My Neovim setup](https://www.youtube.com/watch?v=fFHlfbKVi30)
-   - [Article version](https://www.devas.life/effective-neovim-setup-for-web-development-towards-2024/)
-1. [My dev workflow using tmux and vim](https://www.youtube.com/watch?v=sSOfr2MtRU8&list=PLxQA0uNgQDCICMRwlOzWAZBPL05XBC_br&index=10)
-1. [A productive command-line Git workflow for indie app developers](https://www.youtube.com/watch?v=qKpY7t5m35k&list=PLxQA0uNgQDCICMRwlOzWAZBPL05XBC_br&index=4)
-   - [Blogpost](https://dev.to/craftzdog/a-productive-command-line-git-workflow-for-indie-app-developers-k7d)
-1. [My Fish shell workflow for coding](https://www.youtube.com/watch?v=KKxhf50FIPI)
-1. [How to set up PowerShell prompt with Oh My Posh on Windows 11](https://www.youtube.com/watch?v=5-aK2_WwrmM)
+```sh
+# GitHub CLI auth (for git push / gh)
+gh auth login
 
-## About me
+# Karabiner-Elements is intentionally not installed (keyboard remapping).
+```
 
-- [@inkdrop_app on X](https://twitter.com/inkdrop_app)
-- [Newsletters](https://www.devas.life/)
-- [My product: Inkdrop - Markdown note-taking app](https://www.inkdrop.app/)
+---
+
+## Usage
+
+```sh
+cz status              # see what changed
+cz diff                # review before applying
+cz apply               # apply
+cz edit .zshrc         # edit a managed file
+cz update              # pull + apply upstream changes
+```
+
+## Requirements
+
+- macOS (Apple silicon), Homebrew, Xcode CLT
+- Ghostty with a **Nerd Font** (JetBrains Mono NF installed by the Brewfile)
+- Neovim ≥ 0.12
+- `ripgrep`, `fd`, `fzf` for the Neovim picker
+- `tree-sitter-cli` + C compiler for `nvim-treesitter`
+
+## Credits
+
+- Base dotfiles: [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles)
+- Terminal ricing: [Terminal Ricing 2](https://github.com/DefinatelyNotALizard/Stuff_for_viewers)
+- Palette inspiration: [Erni0k/dotFiles](https://github.com/Erni0k/dotFiles) (Tsukuyomi)
+- Original "Carbon & Sage" variant: previous revision of this repo
+
+## License
+
+MIT
