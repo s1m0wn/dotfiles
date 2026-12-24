@@ -35,16 +35,16 @@ palette = "dracula"
 # Define Dracula color palette
 [palettes.dracula]
 background = "#000000"
-current_line = "#3a3a3a"
-foreground = "#ffffff"
-comment = "#8a8a8a"
-cyan = "#ffffff"
-green = "#ffffff"
-orange = "#c0c0c0"
-pink = "#ffffff"
-purple = "#a0a0a0"
-red = "#ffffff"
-yellow = "#c0c0c0"
+current_line = "#1a1a1a"
+foreground = "#e6e6e6"
+comment = "#5c5c5c"
+cyan = "#e6e6e6"
+green = "#9fb8a0"
+orange = "#c9b48a"
+pink = "#b39bab"
+purple = "#8f9db3"
+red = "#d71921"
+yellow = "#c9b48a"
 
 
 [os]

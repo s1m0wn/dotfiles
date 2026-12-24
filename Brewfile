@@ -63,6 +63,7 @@ cask "android-studio"
 # Fonts
 cask "font-plemol-jp-nf"
 cask "font-hurmit-nerd-font"
+cask "font-jetbrains-mono-nerd-font"
 cask "font-blex-mono-nerd-font"
 cask "font-hack-nerd-font"
 
