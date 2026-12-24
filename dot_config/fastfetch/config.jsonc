@@ -3,7 +3,7 @@
   "logo": {
     "type": "file",
     "source": "/Users/simon/.config/fastfetch/tsukuyomi.txt",
-    "color": { "1": "white", "2": "red", "3": "90" },
+    "color": { "1": "white", "2": "cyan", "3": "90" },
     "padding": { "top": 1, "left": 1, "right": 4 }
   },
   "display": {
@@ -13,7 +13,7 @@
   },
   "modules": [
     "break",
-    { "type": "title", "color": { "user": "white", "at": "red", "host": "white" } },
+    { "type": "title", "color": { "user": "white", "at": "cyan", "host": "white" } },
     { "type": "custom", "format": "\u001b[90m· · · · · · · · · · · · · · · ·" },
     { "type": "os", "key": "● os" },
     { "type": "kernel", "key": "○ kernel" },
