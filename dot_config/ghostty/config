@@ -2,7 +2,7 @@ theme = "acid-mint"
 
 desktop-notifications = true
 
-background-opacity = 0.9
+background-opacity = 0.70
 background-blur-radius = 32
 
 font-family = "JetBrains Mono Nerd Font"
