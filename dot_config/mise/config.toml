@@ -1,0 +1,12 @@
+[tools]
+bun = "latest"
+ghq = "latest"
+pnpm = "latest"
+pre-commit = "latest"
+python = "latest"
+ruby = "latest"
+rust = "latest"
+uv = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
